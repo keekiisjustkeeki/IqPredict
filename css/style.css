@@ -1,0 +1,1306 @@
+/* ============================================
+   IQPREDICT - KEEKI Engine v2.4
+   Modern Football Prediction Dashboard
+   ============================================ */
+
+/* ----- CSS Variables ----- */
+:root {
+    --bg-primary: #0a0e1a;
+    --bg-secondary: #111827;
+    --bg-card: rgba(17, 24, 39, 0.85);
+    --bg-card-hover: rgba(30, 40, 60, 0.9);
+    --border-glass: rgba(255, 255, 255, 0.06);
+    --border-active: rgba(0, 212, 255, 0.3);
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent-cyan: #00d4ff;
+    --accent-blue: #3b82f6;
+    --accent-purple: #8b5cf6;
+    --accent-pink: #ec4899;
+    --accent-green: #10b981;
+    --accent-orange: #f59e0b;
+    --accent-red: #ef4444;
+    --accent-yellow: #eab308;
+
+    --gradient-1: linear-gradient(135deg, #00d4ff, #3b82f6, #8b5cf6);
+    --gradient-2: linear-gradient(135deg, #8b5cf6, #ec4899);
+    --gradient-3: linear-gradient(135deg, #10b981, #3b82f6);
+    --gradient-hero: linear-gradient(135deg, #0a0e1a 0%, #1a1a3e 50%, #0f1729 100%);
+
+    --shadow-card: 0 8px 32px rgba(0,0,0,0.4);
+    --shadow-glow: 0 0 20px rgba(0,212,255,0.15);
+
+    --radius: 16px;
+    --radius-sm: 10px;
+}
+
+[data-bs-theme="light"] {
+    --bg-primary: #f0f4f8;
+    --bg-secondary: #e2e8f0;
+    --bg-card: rgba(255, 255, 255, 0.85);
+    --bg-card-hover: rgba(255, 255, 255, 0.95);
+    --border-glass: rgba(0, 0, 0, 0.08);
+    --border-active: rgba(0, 212, 255, 0.5);
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+    --shadow-card: 0 8px 32px rgba(0,0,0,0.1);
+    --gradient-hero: linear-gradient(135deg, #e0f2fe 0%, #ede9fe 50%, #fce7f3 100%);
+}
+
+/* ============================================
+   GLOBAL
+============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background 0.3s, color 0.3s;
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--accent-cyan);
+    border-radius: 3px;
+}
+
+/* ============================================
+   NAVBAR
+============================================ */
+
+.navbar {
+    background: rgba(10, 14, 26, 0.92) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-glass);
+    padding: 0.6rem 0;
+    z-index: 1000;
+}
+
+[data-bs-theme="light"] .navbar {
+    background: rgba(255, 255, 255, 0.92) !important;
+}
+
+.logo-img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.brand-text {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.brand-iq {
+    color: var(--accent-cyan);
+}
+
+.brand-predict {
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.nav-link {
+    color: var(--text-muted) !important;
+    font-weight: 500;
+    padding: 0.5rem 1rem !important;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--text-primary) !important;
+    background: rgba(255,255,255,0.05);
+}
+
+/* ============================================
+   HERO
+============================================ */
+
+.hero {
+    min-height: 85vh;
+    background: var(--gradient-hero);
+    position: relative;
+    overflow: hidden;
+    padding-top: 80px;
+    display: flex;
+    align-items: center;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(
+            circle at 30% 40%,
+            rgba(0,212,255,0.08) 0%,
+            transparent 50%
+        ),
+        radial-gradient(
+            circle at 70% 60%,
+            rgba(139,92,246,0.08) 0%,
+            transparent 50%
+        );
+    animation: heroFloat 15s ease-in-out infinite;
+}
+
+@keyframes heroFloat {
+    0%,100% {
+        transform: translate(0,0);
+    }
+
+    50% {
+        transform: translate(-1%,1%);
+    }
+}
+
+.hero-title {
+    font-size: 3rem;
+    font-weight: 900;
+    line-height: 1.1;
+}
+
+.gradient-text {
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-desc {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    max-width: 560px;
+    line-height: 1.7;
+}
+
+/* ============================================
+   GLASS CARD
+============================================ */
+
+.glass-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    transition: border-color 0.3s, box-shadow 0.3s;
+    overflow: hidden;
+}
+
+.glass-card:hover {
+    border-color: var(--border-active);
+    box-shadow: 0 12px 48px rgba(0,0,0,0.5);
+}
+
+.glass-header {
+    background: rgba(255,255,255,0.02);
+    border-bottom: 1px solid var(--border-glass);
+    padding: 1rem 1.5rem;
+    border-radius: var(--radius) var(--radius) 0 0 !important;
+    font-weight: 600;
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+}
+
+.glass-card .card-body {
+    padding: 1.5rem;
+}
+
+/* ============================================
+   BUTTONS
+============================================ */
+
+.btn-glow {
+    background: var(--gradient-1);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 0.7rem 2rem;
+    font-weight: 600;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-glow:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(0,212,255,0.4);
+    color: #fff;
+}
+
+.btn-glow::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent,
+        rgba(255,255,255,0.1),
+        transparent
+    );
+    animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%) rotate(45deg);
+    }
+
+    100% {
+        transform: translateX(100%) rotate(45deg);
+    }
+}
+
+.btn-accent {
+    background: var(--gradient-1);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 0.6rem 1.5rem;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-accent:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-glow);
+    color: #fff;
+}
+
+.btn-analyze {
+    background: var(--gradient-3);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 0.8rem 2rem;
+    font-weight: 700;
+    font-size: 1.05rem;
+    transition: all 0.3s;
+    width: 100%;
+}
+
+.btn-analyze:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(16,185,129,0.4);
+    color: #fff;
+}
+
+.btn-add-slip {
+    background: var(--gradient-2);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 0.6rem 1.5rem;
+    font-weight: 600;
+    transition: all 0.3s;
+    width: 100%;
+}
+
+.btn-add-slip:hover {
+    transform: translateY(-2px);
+    color: #fff;
+}
+
+/* ============================================
+   FORM
+============================================ */
+
+.custom-input {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    padding: 0.65rem 1rem;
+    transition: all 0.3s;
+}
+
+.custom-input:focus {
+    background: rgba(255,255,255,0.06);
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 0 3px rgba(0,212,255,0.12);
+    color: var(--text-primary);
+}
+
+.custom-input::placeholder {
+    color: var(--text-muted);
+    opacity: 0.6;
+}
+
+.form-label {
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-size: 0.85rem;
+    margin-bottom: 0.3rem;
+}
+
+/* ============================================
+   BADGES
+============================================ */
+
+.badge-cyan {
+    background: rgba(0,212,255,0.15);
+    color: var(--accent-cyan);
+}
+
+.badge-green {
+    background: rgba(16,185,129,0.15);
+    color: var(--accent-green);
+}
+
+.badge-orange {
+    background: rgba(245,158,11,0.15);
+    color: var(--accent-orange);
+}
+
+.badge-red {
+    background: rgba(239,68,68,0.15);
+    color: var(--accent-red);
+}
+
+.badge-purple {
+    background: rgba(139,92,246,0.15);
+    color: var(--accent-purple);
+}
+
+/* ============================================
+   MARKET SELECTOR
+============================================ */
+
+.market-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: 6px;
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 4px;
+}
+
+.market-btn {
+    padding: 6px 8px;
+    border: 1px solid var(--border-glass);
+    background: transparent;
+    color: var(--text-muted);
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+}
+
+.market-btn:hover {
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+}
+
+.market-btn.active {
+    background: rgba(0,212,255,0.1);
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+}
+
+.market-type-btn {
+    padding: 8px 16px;
+    border: 1px solid var(--border-glass);
+    background: transparent;
+    color: var(--text-muted);
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.market-type-btn:hover {
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+}
+
+.market-type-btn.active {
+    background: rgba(0,212,255,0.1);
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+}
+
+.market-type-btn.over.active {
+    background: rgba(0,212,255,0.1);
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+}
+
+.market-type-btn.under.active {
+    background: rgba(245,158,11,0.1);
+    border-color: var(--accent-orange);
+    color: var(--accent-orange);
+}
+
+/* ============================================
+   RESULT
+============================================ */
+
+.result-card {
+    padding: 1.5rem;
+    background: rgba(255,255,255,0.02);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-glass);
+}
+
+.prob-bar {
+    height: 22px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 11px;
+    overflow: hidden;
+}
+
+.prob-bar .progress-bar {
+    border-radius: 11px;
+    transition: width 1s ease;
+    position: relative;
+}
+
+.prob-bar .progress-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,0.15),
+        transparent
+    );
+    animation: shimmer 2s infinite;
+}
+
+.prob-home {
+    background: linear-gradient(
+        90deg,
+        var(--accent-cyan),
+        var(--accent-blue)
+    );
+}
+
+.prob-draw {
+    background: linear-gradient(
+        90deg,
+        var(--accent-purple),
+        var(--accent-pink)
+    );
+}
+
+.prob-away {
+    background: linear-gradient(
+        90deg,
+        var(--accent-orange),
+        var(--accent-red)
+    );
+}
+
+.prob-over {
+    background: linear-gradient(
+        90deg,
+        var(--accent-cyan),
+        var(--accent-blue)
+    );
+}
+
+.prob-under {
+    background: linear-gradient(
+        90deg,
+        var(--accent-orange),
+        var(--accent-red)
+    );
+}
+
+/* ============================================
+   METRIC
+============================================ */
+
+.metric-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+    text-align: center;
+    transition: all 0.3s;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.35rem;
+}
+
+.metric-card:hover {
+    border-color: var(--border-active);
+    transform: translateY(-2px);
+}
+
+.metric-value {
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+
+.metric-label {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+/* ============================================
+   AI ASSISTANT
+============================================ */
+
+.ai-chat-log {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-height: 320px;
+    overflow-y: auto;
+    padding-right: 0.25rem;
+}
+
+.ai-bubble {
+    max-width: 88%;
+    padding: 0.8rem 1rem;
+    border-radius: 14px;
+    line-height: 1.6;
+    font-size: 0.95rem;
+    white-space: pre-wrap;
+}
+
+.ai-bubble-user {
+    align-self: flex-end;
+    background: rgba(0, 212, 255, 0.16);
+    border: 1px solid rgba(0, 212, 255, 0.2);
+    color: var(--text-primary);
+}
+
+.ai-bubble-kiky {
+    align-self: flex-start;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border-glass);
+    color: var(--text-secondary);
+}
+
+.ai-hero-card {
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(135deg, rgba(0,212,255,0.10), rgba(139,92,246,0.10)),
+        var(--bg-card);
+}
+
+.ai-hero-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top right, rgba(0,212,255,0.16), transparent 35%);
+    pointer-events: none;
+}
+
+.ai-side-panel {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+}
+
+.ai-badge-pill {
+    background: rgba(0,212,255,0.15);
+    color: var(--accent-cyan);
+    padding: 0.45rem 0.8rem;
+}
+
+.ai-result-btn {
+    margin-top: 0.75rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    padding: 0.45rem 0.95rem;
+}
+
+.ai-insight-box {
+    margin-top: 0.5rem;
+}
+
+.ai-insight-card {
+    border: 1px solid var(--border-glass);
+    background: rgba(255,255,255,0.03);
+    border-radius: var(--radius-sm);
+    padding: 0.9rem 1rem;
+}
+
+/* ============================================
+   SLIP
+============================================ */
+
+.slip-item {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+    margin-bottom: 0.5rem;
+    transition: all 0.2s;
+}
+
+.slip-item:hover {
+    border-color: var(--border-active);
+}
+
+.slip-item .remove-btn {
+    color: var(--accent-red);
+    cursor: pointer;
+    opacity: 0.6;
+    transition: all 0.2s;
+}
+
+.slip-item .remove-btn:hover {
+    opacity: 1;
+}
+
+/* ============================================
+   CONFLICT WARNING
+============================================ */
+
+.conflict-warning {
+    background: rgba(239,68,68,0.1);
+    border: 1px solid rgba(239,68,68,0.3);
+    border-radius: var(--radius-sm);
+    padding: 0.8rem 1rem;
+    color: var(--accent-red);
+    margin-bottom: 0.5rem;
+}
+
+/* ============================================
+   GRADE
+============================================ */
+
+.grade-display {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin: 0 auto;
+}
+
+.grade-aplus {
+    background: linear-gradient(135deg, #10b981, #3b82f6);
+    color: #fff;
+}
+
+.grade-a {
+    background: linear-gradient(135deg, #3b82f6, #00d4ff);
+    color: #fff;
+}
+
+.grade-b {
+    background: linear-gradient(135deg, #8b5cf6, #ec4899);
+    color: #fff;
+}
+
+.grade-c {
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    color: #fff;
+}
+
+.grade-d {
+    background: linear-gradient(135deg, #ef4444, #991b1b);
+    color: #fff;
+}
+
+/* ============================================
+   STATS
+============================================ */
+
+.stat-card {
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+}
+
+.stat-value-lg {
+    font-size: 2.2rem;
+    font-weight: 800;
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.stat-label {
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+/* ============================================
+   PAGE SYSTEM
+============================================ */
+
+.page-container {
+    display: none;
+    opacity: 1;
+}
+
+.page-container.active {
+    display: block;
+    opacity: 1;
+}
+
+.page-nav {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding: 0.5rem 0;
+}
+
+.page-nav-btn {
+    padding: 0.6rem 1.3rem;
+    border: 1px solid var(--border-glass);
+    background: transparent;
+    color: var(--text-muted);
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.page-nav-btn:hover {
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+}
+
+.page-nav-btn.active {
+    background: var(--gradient-1);
+    border-color: transparent;
+    color: #fff;
+}
+
+/* ============================================
+   SECTION
+============================================ */
+
+.section-py {
+    padding: 4rem 0;
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: 800;
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.section-desc {
+    color: var(--text-muted);
+}
+
+/* ============================================
+   1X2 PREDICTION LAYOUT
+   Dashboard tidak disentuh
+============================================ */
+
+#page-predict1x2 .row {
+    align-items: stretch;
+}
+
+#page-predict1x2 .col-lg-5,
+#page-predict1x2 .col-lg-7 {
+    display: flex;
+}
+
+#page-predict1x2 .glass-card {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+#page-predict1x2 .glass-card .card-body {
+    flex: 1;
+}
+
+#page-predict1x2 .col-lg-5 .card-body {
+    display: flex;
+    flex-direction: column;
+}
+
+#page-predict1x2 .col-lg-5 .btn-analyze {
+    margin-top: auto;
+}
+
+#page-predict1x2 .col-lg-7 .card-body {
+    display: flex;
+    flex-direction: column;
+}
+
+#page-predict1x2 .empty-state {
+    flex: 1;
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#page-predict1x2 .p-3.rounded-3 {
+    border-radius: 12px !important;
+}
+
+#page-predict1x2 .custom-input {
+    min-height: 44px;
+}
+
+#page-predict1x2 .p-3.rounded-3 .row {
+    margin-top: 0 !important;
+}
+
+/* ============================================
+   OVER / UNDER PREDICTION LAYOUT
+============================================ */
+
+#page-predictou .row {
+    align-items: stretch;
+}
+
+#page-predictou .col-lg-5,
+#page-predictou .col-lg-7 {
+    display: flex;
+}
+
+#page-predictou .glass-card {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+#page-predictou .glass-card .card-body {
+    flex: 1;
+}
+
+#page-predictou .col-lg-5 .card-body {
+    display: flex;
+    flex-direction: column;
+}
+
+#page-predictou .col-lg-5 .btn-analyze {
+    margin-top: auto;
+}
+
+#page-predictou .col-lg-7 .card-body {
+    display: flex;
+    flex-direction: column;
+}
+
+#page-predictou .empty-state {
+    flex: 1;
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#page-predictou .custom-input {
+    min-height: 44px;
+}
+
+#page-predictou .market-type-btn {
+    min-height: 44px;
+}
+
+#page-predictou .market-grid {
+    max-height: 190px;
+    padding: 2px;
+}
+
+#page-predictou .market-btn {
+    min-height: 38px;
+}
+
+#page-predictou .p-3.rounded-3 {
+    border-radius: 12px !important;
+}
+
+/* ============================================
+   SLIP BUILDER LAYOUT
+============================================ */
+
+#page-slip .row {
+    align-items: stretch;
+}
+
+#page-slip .col-lg-7,
+#page-slip .col-lg-5 {
+    display: flex;
+}
+
+#page-slip .glass-card {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+#page-slip .glass-card .card-body {
+    flex: 1;
+}
+
+#page-slip .glass-header {
+    justify-content: space-between;
+}
+
+#page-slip #slipEmpty {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#page-slip #slipContent {
+    width: 100%;
+}
+
+#page-slip #slipItems {
+    max-height: 450px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+#page-slip .slip-item {
+    margin-bottom: 10px;
+}
+
+#page-slip #slipSummary {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 300px;
+}
+
+/* ============================================
+   DONATION PAGE
+============================================ */
+
+#page-donate {
+    padding-bottom: 3rem;
+}
+
+#page-donate .page-header {
+    margin-bottom: 2rem !important;
+}
+
+#page-donate .row {
+    margin: 0;
+}
+
+#page-donate .donation-card {
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 2.5rem !important;
+}
+
+.donation-icon {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gradient-2);
+    color: #fff;
+    font-size: 2rem;
+    box-shadow: 0 0 30px rgba(236,72,153,0.25);
+}
+
+#page-donate .donation-card h4 {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+#page-donate .donation-card > p {
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+}
+
+.donation-qr-wrapper {
+    width: 280px;
+    height: 280px;
+    margin: 2rem auto !important;
+    padding: 12px;
+    background: #fff;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+}
+
+.donation-qr {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.donation-message {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.7rem 1.25rem;
+    border-radius: 50px;
+    background: rgba(236,72,153,0.1);
+    border: 1px solid rgba(236,72,153,0.2);
+    color: var(--accent-pink);
+    font-weight: 600;
+}
+
+/* ============================================
+   FOOTER
+============================================ */
+
+.footer {
+    background: rgba(10,14,26,0.95);
+    border-top: 1px solid var(--border-glass);
+    padding: 2rem 0;
+}
+
+[data-bs-theme="light"] .footer {
+    background: rgba(255,255,255,0.95);
+}
+
+/* ============================================
+   LOADING
+============================================ */
+
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--border-glass);
+    border-top-color: var(--accent-cyan);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 1rem auto;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ============================================
+   EMPTY STATE
+============================================ */
+
+.empty-state {
+    padding: 3rem;
+    text-align: center;
+}
+
+.empty-state i {
+    opacity: 0.4;
+}
+
+.empty-state h5 {
+    color: var(--text-muted);
+    margin-top: 1rem;
+}
+
+/* ============================================
+   RESPONSIVE
+============================================ */
+
+@media (max-width: 991px) {
+
+    .hero-title {
+        font-size: 2.2rem;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 100px 0 60px;
+    }
+
+    /* 1X2 */
+    #page-predict1x2 .col-lg-5,
+    #page-predict1x2 .col-lg-7 {
+        display: block;
+    }
+
+    #page-predict1x2 .glass-card {
+        height: auto;
+    }
+
+    #page-predict1x2 .empty-state {
+        min-height: 320px;
+    }
+
+    #page-predict1x2 .col-lg-5 .btn-analyze {
+        margin-top: 1rem;
+    }
+
+    /* O/U */
+    #page-predictou .col-lg-5,
+    #page-predictou .col-lg-7 {
+        display: block;
+    }
+
+    #page-predictou .glass-card {
+        height: auto;
+    }
+
+    #page-predictou .empty-state {
+        min-height: 320px;
+    }
+
+    #page-predictou .col-lg-5 .btn-analyze {
+        margin-top: 1rem;
+    }
+
+    /* SLIP */
+    #page-slip .col-lg-7,
+    #page-slip .col-lg-5 {
+        display: block;
+    }
+
+    #page-slip .glass-card {
+        height: auto;
+    }
+
+    #page-slip #slipSummary {
+        min-height: 250px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .hero-title {
+        font-size: 1.8rem;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+    }
+
+    .section-py {
+        padding: 2.5rem 0;
+    }
+
+    .logo-img {
+        width: 34px;
+        height: 34px;
+    }
+
+    .brand-text {
+        font-size: 1.1rem;
+    }
+
+    .market-grid {
+        grid-template-columns: repeat(
+            auto-fill,
+            minmax(75px, 1fr)
+        );
+    }
+
+    .page-nav-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+    }
+
+    .stat-value-lg {
+        font-size: 1.6rem;
+    }
+
+    #page-predict1x2 .card-body,
+    #page-predictou .card-body,
+    #page-slip .card-body {
+        padding: 1.25rem;
+    }
+
+    #page-donate .donation-card {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .hero-title {
+        font-size: 1.5rem;
+    }
+
+    .hero-desc {
+        font-size: 0.9rem;
+    }
+
+    #page-predict1x2 .card-body,
+    #page-predictou .card-body,
+    #page-slip .card-body {
+        padding: 1rem;
+    }
+
+    #page-predict1x2 .p-3.rounded-3,
+    #page-predictou .p-3.rounded-3 {
+        padding: 1rem !important;
+    }
+
+    #page-donate .donation-card {
+        padding: 1.5rem !important;
+    }
+
+    .donation-qr-wrapper {
+        width: 230px;
+        height: 230px;
+    }
+}
